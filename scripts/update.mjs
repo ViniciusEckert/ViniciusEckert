@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { headerSvg, activitySvg, statsSvg, C } from './cards.mjs';
+import { headerSvg, contributionsSvg, statsSvg, C } from './cards.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LOGIN = process.env.GH_LOGIN || 'ViniciusEckert';
@@ -109,27 +109,14 @@ function mockData() {
   };
 }
 
-export function streaks(days) {
-  let longest = 0, run = 0;
-  for (const d of days) {
-    if (d.count > 0) { run++; longest = Math.max(longest, run); } else run = 0;
-  }
-  let i = days.length - 1;
-  if (i >= 0 && days[i].count === 0) i--; // hoje ainda sem commit não quebra o streak
-  let current = 0;
-  while (i >= 0 && days[i].count > 0) { current++; i--; }
-  return { current, longest };
-}
-
 // ---- main ----------------------------------------------------------------
 async function main() {
   const periodo = periodoAtual();
   fs.mkdirSync(OUT, { recursive: true });
-  fs.writeFileSync(path.join(OUT, 'pixel-header.svg'), headerSvg({ periodo, total: TOTAL_PERIODS }));
+  fs.writeFileSync(path.join(OUT, 'pixel-header.svg'), headerSvg());
 
   const data = MOCK ? mockData() : await fetchData();
-  const { current, longest } = streaks(data.weeks.flat());
-  fs.writeFileSync(path.join(OUT, 'pixel-activity.svg'), activitySvg({ weeks: data.weeks, total: data.total, current, longest }));
+  fs.writeFileSync(path.join(OUT, 'pixel-contributions.svg'), contributionsSvg({ weeks: data.weeks, total: data.total }));
   fs.writeFileSync(path.join(OUT, 'pixel-stats.svg'), statsSvg(data));
 
   if (!MOCK) {
@@ -139,7 +126,7 @@ async function main() {
     if (!re.test(src)) console.warn('Marcadores PERIODO_START/END não encontrados no README.');
     else fs.writeFileSync(readme, src.replace(re, `$1${periodo}/${TOTAL_PERIODS}$2`));
   }
-  console.log(`OK - periodo ${periodo}/${TOTAL_PERIODS}, streak atual ${current}, maior ${longest}`);
+  console.log(`OK - periodo ${periodo}/${TOTAL_PERIODS}, ${data.total} contribuicoes`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

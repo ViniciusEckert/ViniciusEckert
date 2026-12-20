@@ -12,29 +12,25 @@
 
 ---
 
-### 👾 Sobre mim
+### Sobre mim
 
-- 🌍 Estou no Brasil
-- 🎓 Cursando Engenharia de Software na Unisenai, com foco em **back-end**
-- 🖥️ Confira meus projetos no [portfólio](https://portnextjs-theta.vercel.app/)
-- ✉️ Contato: [viniciuseckert6@gmail.com](mailto:viniciuseckert6@gmail.com)
+- Estou no Brasil
+- Cursando Engenharia de Software na Unisenai, com foco em **back-end**
+- Meus projetos estão no [portfólio](https://portnextjs-theta.vercel.app/)
+- Contato: [viniciuseckert6@gmail.com](mailto:viniciuseckert6@gmail.com)
 
-### 🕹️ Stack
+### Stack
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=c,python,js,ts,nodejs,react,nextjs,html,tailwind,bootstrap,mysql,git,vscode&perline=13" alt="Tecnologias" />
 </p>
 
-### 🔥 Dias ativos
+### Contribuições
 
-<p align="center">
-  <img src="./dist/pixel-activity.svg" alt="Dias ativos no GitHub" width="520" />
-</p>
+<img src="./dist/pixel-contributions.svg" alt="Gráfico de contribuições no GitHub" width="100%" />
 
-### 📊 Estatísticas
+### Estatísticas
 
-<p align="center">
-  <img src="./dist/pixel-stats.svg" alt="Estatísticas do GitHub" width="520" />
-</p>
+<img src="./dist/pixel-stats.svg" alt="Estatísticas do GitHub" width="100%" />
 
-<p align="center"><sub>Os cartões e o período da faculdade são atualizados automaticamente todos os dias por GitHub Actions.</sub></p>
+<p align="center"><sub>Gráficos e período da faculdade atualizados automaticamente todo dia por GitHub Actions.</sub></p>

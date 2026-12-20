@@ -1,4 +1,4 @@
-// Primitivas de pixel art: fonte bitmap 3x5, sprites e helpers de SVG.
+// Primitivas de pixel art: fonte bitmap 3x5 e helpers de SVG.
 // Tudo é desenhado com <rect>, então não depende de fontes externas
 // (o GitHub bloqueia recursos externos dentro de SVGs em README).
 
@@ -27,16 +27,6 @@ export const FONT = Object.fromEntries(
     [v.slice(0, 3), v.slice(3, 6), v.slice(6, 9), v.slice(9, 12), v.slice(12, 15)],
   ]),
 );
-
-export const SPR = {
-  flame: ['00010000', '00011000', '00111000', '01111100', '01111110', '11111110', '01111100', '00111000'],
-  trophy: ['01111110', '11111111', '11111111', '01111110', '00111100', '00011000', '00011000', '01111110'],
-  heart: ['01100110', '11111111', '11111111', '11111111', '01111110', '00111100', '00011000'],
-  star: ['0001000', '0001000', '1111111', '0111110', '0011100', '0110110', '1100011'],
-  bolt: ['0000110', '0001100', '0011000', '0111111', '0001100', '0011000', '0110000'],
-  gem: ['0111110', '1111111', '0111110', '0011100', '0001000'],
-  bug: ['1010101', '0111110', '1111111', '1111111', '0111110', '1010101'],
-};
 
 export const rect = (x, y, w, h, fill) =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
@@ -69,28 +59,6 @@ export function text(str, x, y, k, fill, anchor = 'start') {
     });
   });
   return `<g fill="${fill}">${out}</g>`;
-}
-
-export function sprite(rows, x, y, k, fill) {
-  let out = '';
-  rows.forEach((row, r) => {
-    for (const [c, n] of runs(row)) {
-      out += `<rect x="${x + c * k}" y="${y + r * k}" width="${n * k}" height="${k}"/>`;
-    }
-  });
-  return `<g fill="${fill}">${out}</g>`;
-}
-
-// moldura com cantos "chanfrados" estilo 8-bit
-export function frame(w, h, border, bg, t = 4) {
-  return (
-    rect(t, 0, w - 2 * t, h, bg) +
-    rect(0, t, w, h - 2 * t, bg) +
-    rect(t, 0, w - 2 * t, t, border) +
-    rect(t, h - t, w - 2 * t, t, border) +
-    rect(0, t, t, h - 2 * t, border) +
-    rect(w - t, t, t, h - 2 * t, border)
-  );
 }
 
 export const svg = (w, h, body, title = '') =>
