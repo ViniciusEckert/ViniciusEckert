@@ -8,9 +8,9 @@ Técnico em ADS (SENAI) | Engenharia de Software (Unisenai) 3/8 | Back-end | Jav
 * ✉️  Entre em contato: [viniciuseckert6@gmail.com](mailto:viniciuseckert6@gmail.com)
 
 <p align="left">
-  <img src="https://skillicons.dev/icons?i=c,py,js,ts,nodejs,nestjs,mysql,postgres&perline=8" alt="C, Python, JavaScript, TypeScript, Node.js, NestJS, MySQL e PostgreSQL" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" alt="Swagger" title="Swagger" width="48" height="48" />
+  <img src="https://skillicons.dev/icons?i=c,py,js,ts,nodejs,express,nestjs,prisma,mysql,postgres&perline=10" height="58" alt="C, Python, JavaScript, TypeScript, Node.js, Express, NestJS, Prisma, MySQL e PostgreSQL" />
   <br />
-  <img src="https://skillicons.dev/icons?i=react,nextjs,vue,vite,html,tailwind,bootstrap,git,vscode&perline=9" alt="React, Next.js, Vue, Vite, HTML5, Tailwind CSS, Bootstrap, Git e VS Code" />
+  <img src="https://skillicons.dev/icons?i=react,nextjs,vue,vite,html,tailwind,bootstrap,git,vscode&perline=9" height="58" alt="React, Next.js, Vue, Vite, HTML5, Tailwind CSS, Bootstrap, Git e VS Code" />&nbsp;<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swagger/swagger-original.svg" alt="Swagger" title="Swagger" width="58" height="58" />
 </p>
 
 ### Redes
